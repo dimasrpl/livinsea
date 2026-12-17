@@ -1,0 +1,6 @@
+{
+  "name": "Livingseas Asia — Dive. Restore. Protect.",
+  "description": "Marine conservation, SSI scuba diving, and large-scale coral reef restoration in Padangbai, Bali, Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
