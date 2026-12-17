@@ -40,6 +40,9 @@ export const LIVINSEA_IMAGES = {
   dentalEducation: assetUrl('/src/assets/images/dental_edukasi_hd_1797516548753.jpg'),
   dentalTreatment: assetUrl('/src/assets/images/dental_tindakan_hd_1797516547609.jpg'),
   dentalMaintenance: assetUrl('/src/assets/images/dental_perawatan_hd_1797516548822.jpg'),
+  miswakFirstInWorld: assetUrl('/src/assets/images/miswak_pertama_hd_1797546573901.jpg'),
+  miswakAllNeeds: assetUrl('/src/assets/images/miswak_kebutuhan_hd_1797546573768.jpg'),
+  miswakCharityBenefit: assetUrl('/src/assets/images/miswak_sedekah_hd_1797546577624.jpg'),
   miswakProduct: assetUrl('/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg'),
   miswakLifestyle: assetUrl('/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg'),
   miswakRegular: assetUrl('/assets/aistudio/Gambar_4_Siwak_Regular_5429b509.jpg'),
@@ -158,20 +161,21 @@ export const DIVISIONS: DivisionInfo[] = [
         title: 'Pertama di Dunia',
         description:
           'Sikat gigi yang mengandung khasiat kayu siwak dan kuarsa alami. Tidak perlu memakai pasta gigi dan dapat digunakan sesering mungkin hingga 30-45 hari pemakaian.',
-        image: LIVINSEA_IMAGES.miswakProduct,
+        image: LIVINSEA_IMAGES.miswakFirstInWorld,
       },
       {
         id: 'segala-kebutuhan',
         title: 'Untuk Segala Kebutuhan',
         description:
           'Praktis dibawa untuk perjalanan, digunakan untuk anak-anak, ibu hamil, orang tua, anak berkebutuhan khusus, bedrest, haji & umroh, dan untuk pemakaian normal sehari-hari. Bersiwak juga mengikuti sunnah dalam Islam.',
-        image: LIVINSEA_IMAGES.miswakLifestyle,
+        image: LIVINSEA_IMAGES.miswakAllNeeds,
       },
       {
         id: 'sedekah-benefit',
         title: 'Sedekah dan Benefit',
         description:
           'Setiap pembelian anda terdapat bagian sedekah yang kami salurkan untuk kegiatan amal/ sosial. Anda juga memperoleh konsultasi gratis dengan dokter gigi spesialis kami.',
+        image: LIVINSEA_IMAGES.miswakCharityBenefit,
       },
     ],
   },
