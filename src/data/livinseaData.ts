@@ -27,23 +27,26 @@ export interface DivisionInfo {
   features: DivisionFeature[];
 }
 
+const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const LIVINSEA_IMAGES = {
-  heroHub: '/src/assets/images/livinsea_hero_hub_1797405609579.jpg',
-  seafoodQc: '/src/assets/images/seafood_qc_inspection_1797405608947.jpg',
-  seafoodSupplier: '/src/assets/images/seafood_supplier_factory_1797405609718.jpg',
-  dentalClinic: '/src/assets/images/pediatric_dental_clinic_1797405611265.jpg',
-  miswakProduct: '/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg',
-  miswakLifestyle: '/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg',
-  miswakRegular: '/assets/aistudio/Gambar_4_Siwak_Regular_5429b509.jpg',
-  miswakSmart: '/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg',
-  miswakPortable: '/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg',
-  miswakPotatanKids: '/assets/aistudio/Sikat_Gigi_Potatan_Biru_dan_Pink_fbc96df1.png',
-  miswakStepWet: '/src/assets/images/miswak_step_wet_1797414712227.jpg',
-  miswakStepBrush: '/src/assets/images/miswak_step_brush_1797414711861.jpg',
-  miswakStepDry: '/src/assets/images/miswak_step_dry_1797414713485.jpg',
-  miswakCareUpright: '/src/assets/images/miswak_care_upright_1797416685346.jpg',
-  miswakCareDryTray: '/src/assets/images/miswak_care_dry_tray_1797416685883.jpg',
-  miswakCarePortableCase: '/src/assets/images/miswak_care_portable_case_1797416684262.jpg',
+  heroHub: assetUrl('/src/assets/images/livinsea_hero_hub_1797405609579.jpg'),
+  seafoodQc: assetUrl('/src/assets/images/seafood_qc_inspection_1797405608947.jpg'),
+  seafoodSupplier: assetUrl('/src/assets/images/seafood_supplier_factory_1797405609718.jpg'),
+  dentalClinic: assetUrl('/src/assets/images/pediatric_dental_clinic_1797405611265.jpg'),
+  miswakProduct: assetUrl('/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg'),
+  miswakLifestyle: assetUrl('/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg'),
+  miswakRegular: assetUrl('/assets/aistudio/Gambar_4_Siwak_Regular_5429b509.jpg'),
+  miswakSmart: assetUrl('/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg'),
+  miswakPortable: assetUrl('/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg'),
+  miswakPotatanKids: assetUrl('/assets/aistudio/Sikat_Gigi_Potatan_Biru_dan_Pink_fbc96df1.png'),
+  miswakStepWet: assetUrl('/src/assets/images/miswak_step_wet_1797414712227.jpg'),
+  miswakStepBrush: assetUrl('/src/assets/images/miswak_step_brush_1797414711861.jpg'),
+  miswakStepDry: assetUrl('/src/assets/images/miswak_step_dry_1797414713485.jpg'),
+  miswakCareUpright: assetUrl('/src/assets/images/miswak_care_upright_1797416685346.jpg'),
+  miswakCareDryTray: assetUrl('/src/assets/images/miswak_care_dry_tray_1797416685883.jpg'),
+  miswakCarePortableCase: assetUrl('/src/assets/images/miswak_care_portable_case_1797416684262.jpg'),
 } as const;
 
 export const SITE_BRAND = {

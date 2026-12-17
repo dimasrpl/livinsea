@@ -46,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20B8B0] rounded"
         >
           <img
-            src="/assets/aistudio/image_457c252b.png"
+            src={`${import.meta.env.BASE_URL}assets/aistudio/image_457c252b.png`}
             alt="Livinsea Cakrawala Asia"
             className="h-7 sm:h-9 w-auto object-contain shrink-0 mix-blend-multiply"
           />

@@ -32,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
             <div className="space-y-2.5">
               <div className="inline-block bg-white px-3.5 py-2 rounded-lg">
                 <img
-                  src="/assets/aistudio/image_457c252b.png"
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/image_457c252b.png`}
                   alt={SITE_BRAND.companyName}
                   className="h-8 w-auto object-contain"
                 />
