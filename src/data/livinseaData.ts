@@ -27,28 +27,31 @@ export interface DivisionInfo {
   features: DivisionFeature[];
 }
 
+const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const LIVINSEA_IMAGES = {
-  seafoodLogo: '/assets/legacy/logo-udang.png',
-  seafoodQc: '/src/assets/images/seafood_qc_hd_1797516545562.jpg',
-  seafoodSupplier: '/src/assets/images/seafood_supplier_hd_1797516547125.jpg',
-  seafoodProject: '/src/assets/images/seafood_project_hd_1797516545969.jpg',
-  dentalLogo: '/assets/legacy/logo-gigi.png',
-  dentalClinic: '/src/assets/images/dental_edukasi_hd_1797516548753.jpg',
-  dentalEducation: '/src/assets/images/dental_edukasi_hd_1797516548753.jpg',
-  dentalTreatment: '/src/assets/images/dental_tindakan_hd_1797516547609.jpg',
-  dentalMaintenance: '/src/assets/images/dental_perawatan_hd_1797516548822.jpg',
-  miswakProduct: '/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg',
-  miswakLifestyle: '/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg',
-  miswakRegular: '/assets/aistudio/Gambar_4_Siwak_Regular_5429b509.jpg',
-  miswakSmart: '/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg',
-  miswakPortable: '/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg',
-  miswakPotatanKids: '/assets/aistudio/Sikat_Gigi_Potatan_Biru_dan_Pink_fbc96df1.png',
-  miswakStepWet: '/src/assets/images/miswak_step_wet_1797414712227.jpg',
-  miswakStepBrush: '/src/assets/images/miswak_step_brush_1797414711861.jpg',
-  miswakStepDry: '/src/assets/images/miswak_step_dry_1797414713485.jpg',
-  miswakCareUpright: '/src/assets/images/miswak_care_upright_1797416685346.jpg',
-  miswakCareDryTray: '/src/assets/images/miswak_care_dry_tray_1797416685883.jpg',
-  miswakCarePortableCase: '/src/assets/images/miswak_care_portable_case_1797416684262.jpg',
+  seafoodLogo: assetUrl('/assets/legacy/logo-udang.png'),
+  seafoodQc: assetUrl('/src/assets/images/seafood_qc_hd_1797516545562.jpg'),
+  seafoodSupplier: assetUrl('/src/assets/images/seafood_supplier_hd_1797516547125.jpg'),
+  seafoodProject: assetUrl('/src/assets/images/seafood_project_hd_1797516545969.jpg'),
+  dentalLogo: assetUrl('/assets/legacy/logo-gigi.png'),
+  dentalClinic: assetUrl('/src/assets/images/dental_edukasi_hd_1797516548753.jpg'),
+  dentalEducation: assetUrl('/src/assets/images/dental_edukasi_hd_1797516548753.jpg'),
+  dentalTreatment: assetUrl('/src/assets/images/dental_tindakan_hd_1797516547609.jpg'),
+  dentalMaintenance: assetUrl('/src/assets/images/dental_perawatan_hd_1797516548822.jpg'),
+  miswakProduct: assetUrl('/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg'),
+  miswakLifestyle: assetUrl('/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg'),
+  miswakRegular: assetUrl('/assets/aistudio/Gambar_4_Siwak_Regular_5429b509.jpg'),
+  miswakSmart: assetUrl('/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg'),
+  miswakPortable: assetUrl('/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg'),
+  miswakPotatanKids: assetUrl('/assets/aistudio/Sikat_Gigi_Potatan_Biru_dan_Pink_fbc96df1.png'),
+  miswakStepWet: assetUrl('/src/assets/images/miswak_step_wet_1797414712227.jpg'),
+  miswakStepBrush: assetUrl('/src/assets/images/miswak_step_brush_1797414711861.jpg'),
+  miswakStepDry: assetUrl('/src/assets/images/miswak_step_dry_1797414713485.jpg'),
+  miswakCareUpright: assetUrl('/src/assets/images/miswak_care_upright_1797416685346.jpg'),
+  miswakCareDryTray: assetUrl('/src/assets/images/miswak_care_dry_tray_1797416685883.jpg'),
+  miswakCarePortableCase: assetUrl('/src/assets/images/miswak_care_portable_case_1797416684262.jpg'),
 } as const;
 
 export const SITE_BRAND = {
