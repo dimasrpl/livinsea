@@ -30,7 +30,7 @@ export const DIVISIONS_ID: DivisionInfo[] = [
         title: 'Pendampingan Proyek Baru',
         description:
           'Kami dapat menjadi bagian dari proyek baru Anda. Tata letak pabrik, sistem manajemen mutu, persiapan sertifikasi, dan lainnya.',
-        image: LIVINSEA_IMAGES.heroHub,
+        image: LIVINSEA_IMAGES.seafoodProject,
       },
     ],
   },
@@ -53,18 +53,21 @@ export const DIVISIONS_EN: DivisionInfo[] = [
         title: 'Education & Prevention',
         description:
           'Introducing children to how to care for their teeth and mouth from an early age is very important. Active participation from parents is the key, and our dentists will assist you.',
+        image: LIVINSEA_IMAGES.dentalEducation,
       },
       {
         id: 'tindakan-pengobatan',
         title: 'Treatment & Care Procedures',
         description:
           'Dental and oral health issues in children require specific treatment approaches considering the different physical and mental condition of each child. Our dentists will help provide the right treatment.',
+        image: LIVINSEA_IMAGES.dentalTreatment,
       },
       {
         id: 'perawatan',
         title: 'Maintenance Care',
         description:
           'Ongoing maintenance care is an essential part of keeping your child’s dental and oral health in prime condition.',
+        image: LIVINSEA_IMAGES.dentalMaintenance,
       },
     ],
   },
@@ -200,6 +203,7 @@ export interface SiteStrings {
     navigationTitle: string;
   };
   backToTop: string;
+  backToHome: string;
 }
 
 const STRINGS_EN: SiteStrings = {
@@ -301,6 +305,7 @@ const STRINGS_EN: SiteStrings = {
     navigationTitle: 'Navigation',
   },
   backToTop: 'Back to top',
+  backToHome: 'Back to Home',
 };
 
 const STRINGS_ID: SiteStrings = {
@@ -403,6 +408,7 @@ const STRINGS_ID: SiteStrings = {
     navigationTitle: 'Navigasi',
   },
   backToTop: 'Kembali ke atas',
+  backToHome: 'Kembali ke Beranda',
 };
 
 export function getSiteStrings(lang: Language): SiteStrings {

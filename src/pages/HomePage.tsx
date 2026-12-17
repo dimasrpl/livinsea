@@ -49,48 +49,77 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative min-h-[82vh] lg:min-h-[86vh] flex items-center bg-[#082B3A] text-white overflow-hidden">
-        <div className="absolute inset-0">
-          <ImageWithFallback
-            src={LIVINSEA_IMAGES.heroHub}
-            alt="Indonesian coastal seafood quality control and export operations at Livinsea Cakrawala Asia"
-            className="w-full h-full object-cover"
-            eager
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[#082B3A]/50 md:bg-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#082B3A]/95 via-[#082B3A]/75 to-[#082B3A]/35"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#082B3A]/85 via-transparent to-[#082B3A]/40"
-          />
-        </div>
-
+      <section className="relative min-h-[78vh] lg:min-h-[82vh] flex items-center bg-gradient-to-br from-[#082B3A] via-[#082B3A] to-[#075B78] text-white overflow-hidden">
         <div className="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-20">
-          <div className="max-w-3xl space-y-6">
-            <p className="text-sm font-medium text-[#20B8B0] tracking-wide">
-              {SITE_BRAND.companyName} · {SITE_BRAND.shortName}
-            </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.08] headline-balance text-white">
-              {SITE_BRAND.tagline}.
-            </h1>
-            <p className="text-base sm:text-lg text-[#DDF4EF]/90 leading-relaxed max-w-2xl">
-              {t.home.heroDescription}
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <p className="text-sm font-medium text-[#20B8B0] tracking-wide">
+                {SITE_BRAND.companyName} · {SITE_BRAND.shortName}
+              </p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.08] headline-balance text-white">
+                {SITE_BRAND.tagline}.
+              </h1>
+              <p className="text-base sm:text-lg text-[#DDF4EF]/90 leading-relaxed max-w-2xl">
+                {t.home.heroDescription}
+              </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#divisions-section"
-                className="px-6 py-3.5 rounded-lg bg-[#FF8068] text-[#082B3A] font-semibold text-sm sm:text-base hover:bg-[#ff9480] transition-colors inline-flex items-center gap-2 min-h-[46px]"
-              >
-                <span>{t.home.primaryCta}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#divisions-section"
+                  className="px-6 py-3.5 rounded-lg bg-[#FF8068] text-[#082B3A] font-semibold text-sm sm:text-base hover:bg-[#ff9480] transition-colors inline-flex items-center gap-2 min-h-[46px]"
+                >
+                  <span>{t.home.primaryCta}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-white/95 text-[#082B3A] p-5 sm:p-6 shadow-xl border border-white/20 space-y-3">
+                {divisions.map((div) => {
+                  const thumbSrc =
+                    div.id === 'seafood'
+                      ? LIVINSEA_IMAGES.seafoodLogo
+                      : div.id === 'dental'
+                        ? LIVINSEA_IMAGES.dentalLogo
+                        : div.image;
+                  return (
+                    <button
+                      key={div.id}
+                      type="button"
+                      onClick={() => onNavigate(div.pageId)}
+                      className="w-full p-3.5 rounded-xl bg-[#F8FAFA] hover:bg-[#DDF4EF]/60 border border-[#082B3A]/10 flex items-center justify-between gap-4 text-left transition-colors group"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="w-14 h-14 rounded-xl bg-white border border-[#082B3A]/10 overflow-hidden flex items-center justify-center shrink-0 p-1">
+                          <ImageWithFallback
+                            src={thumbSrc}
+                            alt={div.title}
+                            className={
+                              div.id === 'miswak'
+                                ? 'w-full h-full object-cover rounded-lg'
+                                : 'w-full h-full object-contain'
+                            }
+                            eager
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-medium text-[#075B78] truncate">
+                            {div.languageLabel}
+                          </p>
+                          <p className="text-sm sm:text-base font-display font-bold text-[#082B3A] truncate">
+                            {div.shortTitle}
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowRight
+                        className="w-4 h-4 text-[#075B78] shrink-0 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -194,7 +223,7 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
                       <ImageWithFallback
                         src={division.image}
                         alt={division.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
                     <div className="p-6 sm:p-7 space-y-4">
@@ -209,13 +238,6 @@ export const HomePage: React.FC<HomePageProps> = ({ lang, onNavigate }) => {
                       <p className="text-sm text-[#082B3A]/75 leading-relaxed">
                         {division.summary}
                       </p>
-                      <ul className="space-y-2 pt-2 border-t border-[#082B3A]/10 text-sm text-[#082B3A]/85">
-                        {division.features.map((feat) => (
-                          <li key={feat.id} className="font-medium">
-                            {feat.title}
-                          </li>
-                        ))}
-                      </ul>
                     </div>
                   </div>
 

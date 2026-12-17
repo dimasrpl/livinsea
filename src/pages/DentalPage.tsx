@@ -7,6 +7,7 @@ import {
   type Language,
 } from '../data/i18n';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { BackToHomeButton } from '../components/BackToHomeButton';
 
 interface DentalPageProps {
   lang: Language;
@@ -20,8 +21,11 @@ export const DentalPage: React.FC<DentalPageProps> = ({ lang, onNavigate }) => {
   return (
     <div className="pt-16">
       {/* Hero */}
-      <section className="py-16 lg:py-24 bg-[#082B3A] text-white">
+      <section className="pt-8 pb-16 lg:pt-10 lg:pb-24 bg-[#082B3A] text-white">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6">
+            <BackToHomeButton lang={lang} onNavigate={onNavigate} variant="dark" />
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             <div className="lg:col-span-6 space-y-5 flex flex-col justify-center">
               <p className="text-sm font-medium text-[#20B8B0]">
@@ -64,7 +68,7 @@ export const DentalPage: React.FC<DentalPageProps> = ({ lang, onNavigate }) => {
                 <ImageWithFallback
                   src={LIVINSEA_IMAGES.dentalClinic}
                   alt="Livinsea Pediatric Dental Care Klinik Gigi Anak"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                   eager
                 />
               </div>
@@ -80,28 +84,41 @@ export const DentalPage: React.FC<DentalPageProps> = ({ lang, onNavigate }) => {
             {division.features.map((feat, idx) => (
               <article
                 key={feat.id}
-                className="p-7 sm:p-8 rounded-2xl bg-white border border-[#082B3A]/10 flex flex-col justify-between space-y-6"
+                className="rounded-2xl bg-white border border-[#082B3A]/10 overflow-hidden flex flex-col justify-between"
               >
-                <div className="space-y-3">
-                  <p className="text-xs font-mono-tabular font-medium text-[#075B78]">
-                    0{idx + 1}.
-                  </p>
-                  <h2 className="text-2xl font-display font-bold text-[#082B3A]">
-                    {feat.title}
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#082B3A]/80 leading-relaxed">
-                    {feat.description}
-                  </p>
+                <div>
+                  {feat.image && (
+                    <div className="aspect-[4/3] overflow-hidden bg-[#082B3A]">
+                      <ImageWithFallback
+                        src={feat.image}
+                        alt={feat.title}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                  )}
+                  <div className="p-6 sm:p-8 space-y-3">
+                    <p className="text-xs font-mono-tabular font-medium text-[#075B78]">
+                      0{idx + 1}.
+                    </p>
+                    <h2 className="text-2xl font-display font-bold text-[#082B3A]">
+                      {feat.title}
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#082B3A]/80 leading-relaxed">
+                      {feat.description}
+                    </p>
+                  </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact', 'dental', feat.title)}
-                  className="text-sm font-semibold text-[#075B78] hover:text-[#082B3A] inline-flex items-center gap-1.5 self-start"
-                >
-                  <span>{t.dental.scheduleConsult}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('contact', 'dental', feat.title)}
+                    className="text-sm font-semibold text-[#075B78] hover:text-[#082B3A] inline-flex items-center gap-1.5"
+                  >
+                    <span>{t.dental.scheduleConsult}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
               </article>
             ))}
           </div>

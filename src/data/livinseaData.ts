@@ -27,26 +27,28 @@ export interface DivisionInfo {
   features: DivisionFeature[];
 }
 
-const assetUrl = (path: string) =>
-  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
-
 export const LIVINSEA_IMAGES = {
-  heroHub: assetUrl('/src/assets/images/livinsea_hero_hub_1797405609579.jpg'),
-  seafoodQc: assetUrl('/src/assets/images/seafood_qc_inspection_1797405608947.jpg'),
-  seafoodSupplier: assetUrl('/src/assets/images/seafood_supplier_factory_1797405609718.jpg'),
-  dentalClinic: assetUrl('/src/assets/images/pediatric_dental_clinic_1797405611265.jpg'),
-  miswakProduct: assetUrl('/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg'),
-  miswakLifestyle: assetUrl('/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg'),
-  miswakRegular: assetUrl('/assets/aistudio/Gambar_4_Siwak_Regular_5429b509.jpg'),
-  miswakSmart: assetUrl('/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg'),
-  miswakPortable: assetUrl('/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg'),
-  miswakPotatanKids: assetUrl('/assets/aistudio/Sikat_Gigi_Potatan_Biru_dan_Pink_fbc96df1.png'),
-  miswakStepWet: assetUrl('/src/assets/images/miswak_step_wet_1797414712227.jpg'),
-  miswakStepBrush: assetUrl('/src/assets/images/miswak_step_brush_1797414711861.jpg'),
-  miswakStepDry: assetUrl('/src/assets/images/miswak_step_dry_1797414713485.jpg'),
-  miswakCareUpright: assetUrl('/src/assets/images/miswak_care_upright_1797416685346.jpg'),
-  miswakCareDryTray: assetUrl('/src/assets/images/miswak_care_dry_tray_1797416685883.jpg'),
-  miswakCarePortableCase: assetUrl('/src/assets/images/miswak_care_portable_case_1797416684262.jpg'),
+  seafoodLogo: '/assets/legacy/logo-udang.png',
+  seafoodQc: '/src/assets/images/seafood_qc_hd_1797516545562.jpg',
+  seafoodSupplier: '/src/assets/images/seafood_supplier_hd_1797516547125.jpg',
+  seafoodProject: '/src/assets/images/seafood_project_hd_1797516545969.jpg',
+  dentalLogo: '/assets/legacy/logo-gigi.png',
+  dentalClinic: '/src/assets/images/dental_edukasi_hd_1797516548753.jpg',
+  dentalEducation: '/src/assets/images/dental_edukasi_hd_1797516548753.jpg',
+  dentalTreatment: '/src/assets/images/dental_tindakan_hd_1797516547609.jpg',
+  dentalMaintenance: '/src/assets/images/dental_perawatan_hd_1797516548822.jpg',
+  miswakProduct: '/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg',
+  miswakLifestyle: '/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg',
+  miswakRegular: '/assets/aistudio/Gambar_4_Siwak_Regular_5429b509.jpg',
+  miswakSmart: '/assets/aistudio/Gambar_2_Siwak_Smart_2220cc42.jpg',
+  miswakPortable: '/assets/aistudio/Gambar_5_Siwak_Portable_8cea19e1.jpg',
+  miswakPotatanKids: '/assets/aistudio/Sikat_Gigi_Potatan_Biru_dan_Pink_fbc96df1.png',
+  miswakStepWet: '/src/assets/images/miswak_step_wet_1797414712227.jpg',
+  miswakStepBrush: '/src/assets/images/miswak_step_brush_1797414711861.jpg',
+  miswakStepDry: '/src/assets/images/miswak_step_dry_1797414713485.jpg',
+  miswakCareUpright: '/src/assets/images/miswak_care_upright_1797416685346.jpg',
+  miswakCareDryTray: '/src/assets/images/miswak_care_dry_tray_1797416685883.jpg',
+  miswakCarePortableCase: '/src/assets/images/miswak_care_portable_case_1797416684262.jpg',
 } as const;
 
 export const SITE_BRAND = {
@@ -66,7 +68,7 @@ export const DIVISIONS: DivisionInfo[] = [
     languageLabel: 'Indonesia Seafood QC & Export',
     summary:
       'Seafood QC inspection, trusted Indonesian supplier connections, translation & trip support, and new processing facility project setup.',
-    image: LIVINSEA_IMAGES.seafoodQc,
+    image: LIVINSEA_IMAGES.seafoodSupplier,
     contactHeading: 'For more details, contact us:',
     whatsappDisplay: '+62 811-5814-788',
     whatsappHref: 'https://api.whatsapp.com/send?phone=628115814788&text=',
@@ -92,7 +94,7 @@ export const DIVISIONS: DivisionInfo[] = [
         title: 'Set Up New Project',
         description:
           'We can be a part of your new project. Factory layout, quality management system, preparation for certification, etc.',
-        image: LIVINSEA_IMAGES.heroHub,
+        image: LIVINSEA_IMAGES.seafoodProject,
       },
     ],
   },
@@ -106,8 +108,8 @@ export const DIVISIONS: DivisionInfo[] = [
       'Edukasi & pencegahan kesehatan gigi anak sejak dini, tindakan & pengobatan spesifik anak, serta perawatan gigi dan mulut berkelanjutan.',
     image: LIVINSEA_IMAGES.dentalClinic,
     contactHeading: 'Temukan kami di :',
-    whatsappDisplay: '+62 812-5533-317',
-    whatsappHref: 'https://api.whatsapp.com/send?phone=628125533317&text=',
+    whatsappDisplay: '+62 812-1638-2775',
+    whatsappHref: 'https://api.whatsapp.com/send?phone=6281216382775&text=',
     mapsUrl:
       'https://www.google.com/maps/dir//livinsea+pediatric+dental+care/@-7.4303412,112.6728131,13z/data=!4m8!4m7!1m0!1m5!1m1!1s0x2dd7e7dd3aefd331:0xc06e314257f029fd!2m2!1d112.7239451!2d-7.4699096',
     mapsLabel: 'Livinsea Pediatric Dental Care (Google Maps)',
@@ -117,18 +119,21 @@ export const DIVISIONS: DivisionInfo[] = [
         title: 'Edukasi & Pencegahan',
         description:
           'Mengenalkan cara menjaga kesehatan gigi & mulut kepada anak sejak dini adalah sangat penting. Peran serta aktif dari orang tua adalah kuncinya. Dokter gigi kami akan membantu anda.',
+        image: LIVINSEA_IMAGES.dentalEducation,
       },
       {
         id: 'tindakan-pengobatan',
         title: 'Tindakan & Pengobatan',
         description:
           'Masalah kesehatan gigi dan mulut pada anak membutuhkan tindakan pengobatan yang spesifik mengingat kondisi fisik dan mental setiap anak yang berbeda. Dokter gigi kami akan membantu anda memberikan tindakan yang tepat.',
+        image: LIVINSEA_IMAGES.dentalTreatment,
       },
       {
         id: 'perawatan',
         title: 'Perawatan',
         description:
           'Perawatan adalah bagian yang penting untuk menjaga kondisi kesehatan gigi dan mulut anak anda tetap dalam kondisi prima.',
+        image: LIVINSEA_IMAGES.dentalMaintenance,
       },
     ],
   },
@@ -142,10 +147,8 @@ export const DIVISIONS: DivisionInfo[] = [
       'Sikat gigi yang mengandung khasiat kayu siwak dan kuarsa alami tanpa perlu pasta gigi, praktis untuk segala kebutuhan serta dilengkapi program sedekah dan konsultasi dokter gigi.',
     image: LIVINSEA_IMAGES.miswakProduct,
     contactHeading: 'Hubungi kami :',
-    whatsappDisplay: '+62 812-5265-5373',
-    whatsappHref: 'https://api.whatsapp.com/send?phone=6281252655373',
-    email: 'miswak.id@livinseaasia.com',
-    emailHref: 'mailto:miswak.id@livinseaasia.com',
+    whatsappDisplay: '+62 812-1638-2775',
+    whatsappHref: 'https://api.whatsapp.com/send?phone=6281216382775&text=',
     features: [
       {
         id: 'pertama-di-dunia',

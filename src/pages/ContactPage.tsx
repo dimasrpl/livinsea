@@ -10,7 +10,9 @@ import {
 import {
   SITE_BRAND,
   type DivisionId,
+  type PageId,
 } from '../data/livinseaData';
+import { BackToHomeButton } from '../components/BackToHomeButton';
 import {
   getDivisionByLanguage,
   getDivisionsByLanguage,
@@ -27,12 +29,14 @@ interface ContactPageProps {
   lang: Language;
   initialDivision?: DivisionId;
   prefillSubject?: string;
+  onNavigate: (page: PageId, division?: DivisionId, prefillSubject?: string) => void;
 }
 
 export const ContactPage: React.FC<ContactPageProps> = ({
   lang,
   initialDivision = 'seafood',
   prefillSubject = '',
+  onNavigate,
 }) => {
   const [values, setValues] = useState<ContactFormValues>({
     name: '',
@@ -100,8 +104,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
   return (
     <div className="pt-16">
-      <section className="py-16 lg:py-24 bg-[#082B3A] text-white">
+      <section className="pt-8 pb-16 lg:pt-10 lg:pb-24 bg-[#082B3A] text-white">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6">
+            <BackToHomeButton lang={lang} onNavigate={onNavigate} variant="dark" />
+          </div>
           <div className="max-w-3xl space-y-5">
             <p className="text-sm font-medium text-[#20B8B0]">
               {SITE_BRAND.companyName} · {SITE_BRAND.tagline}

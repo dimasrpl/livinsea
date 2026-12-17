@@ -61,7 +61,7 @@ test('buildMiswakWhatsAppSummary and href format Indonesian and English order su
   assert.ok(summaryEn.includes('Reseller / Community Pack'));
   assert.ok(summaryEn.includes('Total Quantity: 40 pcs'));
 
-  const href = buildMiswakWhatsAppHref('+62 812-5265-5373', summaryId);
-  assert.ok(href.startsWith('https://api.whatsapp.com/send?phone=6281252655373&text='));
+  const href = buildMiswakWhatsAppHref('+62 812-1638-2775', summaryId);
+  assert.ok(href.startsWith('https://api.whatsapp.com/send?phone=6281216382775&text='));
   assert.ok(href.includes(encodeURIComponent('Total Jumlah: 8 pcs')));
 });

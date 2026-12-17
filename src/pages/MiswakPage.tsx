@@ -10,6 +10,7 @@ import type { MiswakVariantId } from '../utils/miswakOrder';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { MiswakOrderBuilder } from '../components/MiswakOrderBuilder';
 import { MiswakGuideAndFaq } from '../components/MiswakGuideAndFaq';
+import { BackToHomeButton } from '../components/BackToHomeButton';
 
 interface MiswakPageProps {
   lang: Language;
@@ -40,8 +41,11 @@ export const MiswakPage: React.FC<MiswakPageProps> = ({ lang, onNavigate }) => {
   return (
     <div className="pt-16">
       {/* Hero */}
-      <section className="py-16 lg:py-24 bg-[#082B3A] text-white">
+      <section className="pt-8 pb-16 lg:pt-10 lg:pb-24 bg-[#082B3A] text-white">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6">
+            <BackToHomeButton lang={lang} onNavigate={onNavigate} variant="dark" />
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             <div className="lg:col-span-6 space-y-5 flex flex-col justify-center">
               <p className="text-sm font-medium text-[#20B8B0]">

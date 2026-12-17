@@ -7,6 +7,7 @@ import {
   type Language,
 } from '../data/i18n';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { BackToHomeButton } from '../components/BackToHomeButton';
 
 interface SeafoodPageProps {
   lang: Language;
@@ -20,8 +21,11 @@ export const SeafoodPage: React.FC<SeafoodPageProps> = ({ lang, onNavigate }) =>
   return (
     <div className="pt-16">
       {/* Hero */}
-      <section className="py-16 lg:py-24 bg-[#082B3A] text-white">
+      <section className="pt-8 pb-16 lg:pt-10 lg:pb-24 bg-[#082B3A] text-white">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6">
+            <BackToHomeButton lang={lang} onNavigate={onNavigate} variant="dark" />
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             <div className="lg:col-span-6 space-y-5 flex flex-col justify-center">
               <p className="text-sm font-medium text-[#20B8B0]">
@@ -62,7 +66,7 @@ export const SeafoodPage: React.FC<SeafoodPageProps> = ({ lang, onNavigate }) =>
                 <ImageWithFallback
                   src={LIVINSEA_IMAGES.seafoodQc}
                   alt="Seafood quality control inspection in Indonesia"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                   eager
                 />
               </div>
@@ -86,7 +90,7 @@ export const SeafoodPage: React.FC<SeafoodPageProps> = ({ lang, onNavigate }) =>
                       <ImageWithFallback
                         src={feat.image}
                         alt={feat.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-top"
                       />
                     </div>
                   )}

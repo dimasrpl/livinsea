@@ -4,6 +4,7 @@ import type { Language } from './data/i18n';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
+import { BackToHomeButton } from './components/BackToHomeButton';
 import { HomePage } from './pages/HomePage';
 import { SeafoodPage } from './pages/SeafoodPage';
 import { DentalPage } from './pages/DentalPage';
@@ -35,11 +36,15 @@ export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
 
   useEffect(() => {
-    const onHashChange = () => {
+    const onRouteChange = () => {
       setCurrentPage(getInitialPage());
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', onRouteChange);
+    window.addEventListener('popstate', onRouteChange);
+    return () => {
+      window.removeEventListener('hashchange', onRouteChange);
+      window.removeEventListener('popstate', onRouteChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -96,7 +101,15 @@ export default function App() {
             lang={lang}
             initialDivision={selectedDivision}
             prefillSubject={prefillSubject}
+            onNavigate={handleNavigate}
           />
+        )}
+        {currentPage !== 'home' && (
+          <div className="bg-[#F8FAFA] border-t border-[#082B3A]/10 py-6">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+              <BackToHomeButton lang={lang} onNavigate={handleNavigate} variant="light" />
+            </div>
+          </div>
         )}
       </main>
 

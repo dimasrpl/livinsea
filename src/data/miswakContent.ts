@@ -178,7 +178,7 @@ const CONTENT_ID: MiswakExtraContent = {
         question:
           'Bagaimana cara klaim konsultasi gratis dengan dokter gigi spesialis?',
         answer:
-          'Setiap pembelian produk Miswak Toothbrush Indonesia berhak memperoleh konsultasi gratis dengan dokter gigi spesialis kami. Anda cukup menghubungi tim kami melalui WhatsApp resmi (+62 812-5265-5373), email miswak.id@livinseaasia.com, atau ajukan melalui form kontak dengan menyertakan informasi pembelian Anda.',
+          'Setiap pembelian produk Miswak Toothbrush Indonesia berhak memperoleh konsultasi gratis dengan dokter gigi spesialis kami. Anda cukup menghubungi admin praktek melalui WhatsApp resmi (+62 812-1638-2775) atau ajukan melalui form kontak dengan menyertakan informasi pembelian Anda.',
         actionType: 'dental-consult',
         actionLabel: 'Ajukan Klaim Konsultasi Gratis',
       },
@@ -308,7 +308,7 @@ const CONTENT_EN: MiswakExtraContent = {
         question:
           'How do I claim my free specialist dentist consultation?',
         answer:
-          'Every purchase includes a free consultation with our specialist dentists. Simply contact our Miswak team via WhatsApp (+62 812-5265-5373), email miswak.id@livinseaasia.com, or submit the contact form referencing your Miswak purchase.',
+          'Every purchase includes a free consultation with our specialist dentists. Simply contact our clinic admin via WhatsApp (+62 812-1638-2775) or submit the contact form referencing your Miswak purchase.',
         actionType: 'dental-consult',
         actionLabel: 'Request Free Consultation',
       },

@@ -25,8 +25,12 @@ test('filterDivisions matches seafood, dental, and miswak features by search que
 import { getDivisionsByLanguage, getSiteStrings } from '../data/i18n';
 
 test('getDivisionById retrieves the requested division accurately', () => {
+  const dental = getDivisionById(DIVISIONS, 'dental');
   const miswak = getDivisionById(DIVISIONS, 'miswak');
-  assert.equal(miswak.email, 'miswak.id@livinseaasia.com');
+  assert.equal(dental.id, 'dental');
+  assert.equal(dental.email, undefined);
+  assert.equal(miswak.id, 'miswak');
+  assert.equal(miswak.email, undefined);
 });
 
 test('getDivisionsByLanguage switches division copy between Indonesian and English', () => {
