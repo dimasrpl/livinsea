@@ -248,18 +248,29 @@ export const MiswakPage: React.FC<MiswakPageProps> = ({ lang, onNavigate }) => {
             {division.features.map((feat, idx) => (
               <article
                 key={feat.id}
-                className="rounded-2xl bg-white border border-[#082B3A]/10 p-6 sm:p-8"
+                className="rounded-2xl bg-white border border-[#082B3A]/10 overflow-hidden flex flex-col justify-between"
               >
-                <div className="space-y-3">
-                  <p className="text-xs font-mono-tabular font-medium text-[#075B78]">
-                    0{idx + 1}.
-                  </p>
-                  <h2 className="text-2xl font-display font-bold text-[#082B3A]">
-                    {feat.title}
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#082B3A]/80 leading-relaxed">
-                    {feat.description}
-                  </p>
+                <div>
+                  {feat.image && (
+                    <div className="aspect-[4/3] overflow-hidden bg-[#082B3A]">
+                      <ImageWithFallback
+                        src={feat.image}
+                        alt={feat.title}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                  )}
+                  <div className="p-6 sm:p-8 space-y-3">
+                    <p className="text-xs font-mono-tabular font-medium text-[#075B78]">
+                      0{idx + 1}.
+                    </p>
+                    <h2 className="text-2xl font-display font-bold text-[#082B3A]">
+                      {feat.title}
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#082B3A]/80 leading-relaxed">
+                      {feat.description}
+                    </p>
+                  </div>
                 </div>
               </article>
             ))}

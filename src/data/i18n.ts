@@ -83,20 +83,21 @@ export const DIVISIONS_EN: DivisionInfo[] = [
         title: 'First in the World',
         description:
           'A toothbrush containing the natural benefits of miswak wood and natural quartz. No toothpaste required and can be used as often as needed for up to 30–45 days of use.',
-        image: LIVINSEA_IMAGES.miswakProduct,
+        image: LIVINSEA_IMAGES.miswakFirstInWorld,
       },
       {
         id: 'segala-kebutuhan',
         title: 'For Every Need',
         description:
           'Convenient to carry while traveling, suitable for children, pregnant mothers, seniors, children with special needs, bedrest patients, Hajj & Umrah, and everyday use. Using miswak also follows the Sunnah in Islam.',
-        image: LIVINSEA_IMAGES.miswakLifestyle,
+        image: LIVINSEA_IMAGES.miswakAllNeeds,
       },
       {
         id: 'sedekah-benefit',
         title: 'Charity & Benefits',
         description:
           'Every purchase includes a charity allocation channeled to social and humanitarian causes. You also receive a free consultation with our specialist dentists.',
+        image: LIVINSEA_IMAGES.miswakCharityBenefit,
       },
     ],
   },
